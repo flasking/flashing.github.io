@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的部落格｜Blog 模板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home">我的部落格</a>
+    <nav aria-label="主選單">
+      <a href="#home" id="nav-home" aria-current="page">文章</a>
+      <a href="#about">關於</a>
+      <a href="#contact">聯絡</a>
+      <button id="theme" type="button" aria-label="切換深色／淺色">切換主題</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 首頁：文章列表 -->
+  <div class="view" id="view-home">
+    <section class="hero">
+      <h1>記錄學習，也整理成別人看得懂的筆記</h1>
+      <p>把這裡改成你的一句話介紹：你寫什麼、寫給誰看。</p>
+    </section>
+
+    <div class="grid">
+      <div>
+        <div class="filters" id="filters" role="group" aria-label="依標籤篩選">
+          <button class="chip" type="button" data-tag="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-tag="Linux" aria-pressed="false">Linux</button>
+          <button class="chip" type="button" data-tag="網路" aria-pressed="false">網路</button>
+          <button class="chip" type="button" data-tag="CTF" aria-pressed="false">CTF</button>
+        </div>
+
+        <!-- 單篇文章卡片：複製這個 <a> 區塊即可新增文章 -->
+        <a class="post" href="#article" data-tags="Linux">
+          <h2>Linux 檔案權限：chmod 數字到底怎麼算</h2>
+          <p>用 r=4、w=2、x=1 的加法，三分鐘搞懂 755 與 644 的差別。</p>
+          <div class="meta"><time datetime="2026-11-28">2026-11-28</time><span class="tag">Linux</span><span>閱讀 5 分鐘</span></div>
+        </a>
+        <a class="post" href="#article" data-tags="網路">
+          <h2>從瀏覽器輸入網址到畫面出現，中間發生了什麼</h2>
+          <p>DNS、TCP 三向交握、TLS、HTTP，一次串起來。</p>
+          <div class="meta"><time datetime="2026-11-20">2026-11-20</time><span class="tag">網路</span><span>閱讀 8 分鐘</span></div>
+        </a>
+        <a class="post" href="#article" data-tags="CTF">
+          <h2>第一次打 CTF 的心得與踩雷紀錄</h2>
+          <p>從 Web 入門題開始，我學到的工具與筆記方式。</p>
+          <div class="meta"><time datetime="2026-11-10">2026-11-10</time><span class="tag">CTF</span><span>閱讀 6 分鐘</span></div>
+        </a>
+        <a class="post" href="#article" data-tags="Linux,網路">
+          <h2>常用 port 與協定速查表</h2>
+          <p>22、53、80、443 各自對應什麼服務，附常見用途。</p>
+          <div class="meta"><time datetime="2026-11-02">2026-11-02</time><span class="tag">Linux</span><span class="tag">網路</span><span>閱讀 4 分鐘</span></div>
+        </a>
+        <p id="empty" class="empty" hidden>這個標籤還沒有文章。</p>
+      </div>
+
+      <aside>
+        <section>
+          <h3>關於作者</h3>
+          <p>在這裡放 2–3 句自我介紹：你的背景、正在學什麼、為什麼寫這個部落格。</p>
+        </section>
+        <section>
+          <h3>最新文章</h3>
+          <ul>
+            <li><a href="#article">Linux 檔案權限</a></li>
+            <li><a href="#article">從網址到畫面</a></li>
+            <li><a href="#article">第一次打 CTF</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3>訂閱更新</h3>
+          <p>有新文章時寄信通知你。</p>
+          <form class="sub" id="sub-form">
+            <input type="email" placeholder="your@email.com" aria-label="Email" required>
+            <button class="btn" type="submit">訂閱</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 單篇文章頁 -->
+  <div class="view" id="view-article" hidden>
+    <article>
+      <a class="back" href="#home">← 回到文章列表</a>
+      <h1>Linux 檔案權限：chmod 數字到底怎麼算</h1>
+      <div class="meta"><time datetime="2026-11-28">2026-11-28</time><span class="tag">Linux</span><span>閱讀 5 分鐘</span></div>
+
+      <p class="lead">這裡是文章開頭，用一兩句話說明這篇要解決什麼問題。</p>
+      <h2>小標題</h2>
+      <p>內文段落。每行保持在 30–40 個中文字左右，閱讀會比較舒服。</p>
+      <blockquote>引用或重點提醒放在這裡。</blockquote>
+      <p>行內程式碼像這樣：<code>chmod 755 script.sh</code></p>
+      <pre><code>ls -l script.sh
+-rwxr-xr-x 1 user user 120 Nov 28 script.sh</code></pre>
+      <h2>結論</h2>
+      <p>用一段話收尾，告訴讀者下一步可以做什麼。</p>
+    </article>
+  </div>
+
+  <!-- 關於 -->
+  <div class="view" id="view-about" hidden>
+    <article>
+      <a class="back" href="#home">← 回到文章列表</a>
+      <h1>關於我</h1>
+      <p>在這裡寫你的完整自我介紹、學習路線與部落格的寫作方向。</p>
+    </article>
+  </div>
+
+  <!-- 聯絡 -->
+  <div class="view" id="view-contact" hidden>
+    <article>
+      <a class="back" href="#home">← 回到文章列表</a>
+      <h1>聯絡</h1>
+      <p>Email：<code>you@example.com</code><br>GitHub：<code>github.com/your-name</code></p>
+    </article>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 我的部落格</span>
+    <span>以 HTML + CSS + JS 製作</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
