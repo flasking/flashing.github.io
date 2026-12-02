@@ -10,3 +10,5 @@ _site/
 Gemfile.lock
 
 .env
+node_modules
+swagger-output.json
